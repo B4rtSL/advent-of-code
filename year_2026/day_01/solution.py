@@ -1,28 +1,28 @@
-from pathlib import Path
 from collections import Counter
+from math import prod
+from pathlib import Path
 
 HERE = Path(__file__).parent
 
 
 def parse(text: str):
-    return text.strip().splitlines()
+    return [int(s) for s in text.strip().splitlines()]
 
 
 def part1(data):
-    """
-    Multiply the 3 most common ID numbers stored in a list.
-    """
-    
+    """Multiply the 3 most common ID numbers stored in a list."""
     appearances = Counter(data)
-    top_3_vals = []
-    for i in appearances.most_common(3):
-        top_3_vals.append(int(i[0]))
+    top_3_vals = [ids for ids, counts in appearances.most_common(3)]
 
-    return top_3_vals[0] * top_3_vals[1] * top_3_vals[2]
+    return prod(top_3_vals)
 
 
 def part2(data):
-    return None
+    """Least common 3 IDs."""
+    appearances = Counter(data)
+    sorted_vals = sorted(appearances, key=appearances.get)
+    least_3_vals = sorted_vals[:3]
+    return prod(least_3_vals)
 
 
 if __name__ == "__main__":
