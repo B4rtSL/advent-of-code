@@ -10,8 +10,15 @@ dev = [
 ]
 
 [tool.ruff]
-line-length = 100
+line-length = 88
 target-version = "py313"
 
 [tool.ruff.lint]
-select = ["E", "F", "I", "B", "UP"]
+select = ["E", "W", "F", "I", "B", "UP", "N", "D"]
+ignore = ["D100", "D103"]  # don't require a docstring on every module/function
+
+[tool.ruff.lint.pydocstyle]
+convention = "pep257"
+
+[tool.ruff.lint.pycodestyle]
+max-doc-length = 72  # PEP 8 limit for comments and docstrings

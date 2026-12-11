@@ -8,6 +8,7 @@ __pycache__/
 # Advent of Code asks not to publish puzzle inputs or puzzle text (examples included)
 **/input.txt
 **/example*.txt
+**/self_notes.md
 
 # Editors / OS
 .vscode/
