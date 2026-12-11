@@ -1,0 +1,16 @@
+# Python / tooling
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Advent of Code asks not to publish puzzle inputs or puzzle text (examples included)
+**/input.txt
+**/example*.txt
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
