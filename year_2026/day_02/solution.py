@@ -22,10 +22,14 @@ def part1(data):
                 dist += 6
             table[cur][dest] = dist
 
-    # for char in data:
-    #     print(char)
+    cur = "r"
+    counter = 0
+    for des in data:
+        dis = table[cur][des]
+        counter += dis
+        cur = des
 
-    return None
+    return counter
 
 
 def part2(data):
@@ -33,7 +37,7 @@ def part2(data):
 
 
 if __name__ == "__main__":
-    for name in ("example.txt", "example2.txt"):
+    for name in ("example.txt", "input.txt"):
         path = HERE / name
         if path.exists():
             data = parse(path.read_text())
