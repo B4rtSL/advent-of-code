@@ -15,7 +15,7 @@ target-version = "py313"
 
 [tool.ruff.lint]
 select = ["E", "W", "F", "I", "B", "UP", "N", "D"]
-ignore = ["D100", "D103"]  # don't require a docstring on every module/function
+ignore = ["D100", "D103", "D205", "D400", "W505"]  # keep docstrings informal
 
 [tool.ruff.lint.pydocstyle]
 convention = "pep257"
