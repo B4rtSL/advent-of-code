@@ -1,4 +1,5 @@
 from pathlib import Path
+from collections import Counter
 
 HERE = Path(__file__).parent
 
@@ -33,7 +34,44 @@ def part1(data):
 
 
 def part2(data):
-    return None
+    pos_enc = {"r": 0, "o": 1, "y": 2, "g": 3, "b": 4, "v": 5}
+    table = {}
+
+    for cur in pos_enc:
+        table[cur] = {}
+        for dest in pos_enc:
+            dist = pos_enc[dest] - pos_enc[cur]
+            if dist <= 0:
+                dist += 6
+            table[cur][dest] = dist
+
+    counted = Counter(data)
+    cur = "r"
+
+    total = 0
+
+    available_keys = counted.keys()
+
+    while counted:
+
+        furthest_key = max((f for f in table[cur] if f in counted), key=table[cur].get)
+
+        # if identical key to the one we're in is available then it's the longest dist
+        if cur in available_keys:  
+            total += table[cur][furthest_key]
+            counted[cur] -= 1
+
+        if cur not in available_keys:
+            total += table[cur][furthest_key]
+            counted[furthest_key] -= 1
+
+        cur = furthest_key
+
+        if counted[cur] == 0:
+            del counted[cur]
+        
+
+    return total
 
 
 if __name__ == "__main__":
